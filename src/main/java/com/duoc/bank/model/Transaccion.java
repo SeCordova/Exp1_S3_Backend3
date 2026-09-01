@@ -1,9 +1,5 @@
 package com.duoc.bank.model;
 
-/**
- * Registro de transaccion diaria leido desde transacciones.csv.
- * El flag anomalia marca montos <= 0 (se persisten igual para el reporte).
- */
 public class Transaccion {
 
     private Long id;

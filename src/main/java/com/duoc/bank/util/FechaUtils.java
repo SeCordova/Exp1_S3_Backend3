@@ -7,11 +7,7 @@ import java.util.List;
 
 import com.duoc.bank.exception.InvalidDataException;
 
-/**
- * Normaliza las fechas del sistema legacy. Se aceptan los 4 formatos
- * detectados en los CSV (yyyy-MM-dd, yyyy/MM/dd, dd-MM-yyyy, dd/MM/yyyy)
- * y todo lo demas se rechaza con InvalidDataException (omitible via skip).
- */
+
 public final class FechaUtils {
 
     private static final List<DateTimeFormatter> FORMATOS_LEGACY = List.of(

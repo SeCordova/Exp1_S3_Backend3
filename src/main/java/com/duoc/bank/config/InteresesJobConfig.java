@@ -36,12 +36,7 @@ import com.duoc.bank.listener.JobCompletionListener;
 import com.duoc.bank.model.Cuenta;
 import com.duoc.bank.processor.CuentaInteresProcessor;
 
-/**
- * Job 2: Calculo de Intereses Mensuales.
- * Lee intereses.csv de las 3 semanas, valida las cuentas y aplica el
- * interes segun el tipo, actualizando el saldo final en la tabla cuentas.
- * Step chunk de 5 registros con 3 hilos, tolerancia a fallos y decider.
- */
+
 @Configuration
 public class InteresesJobConfig {
 
@@ -68,7 +63,6 @@ public class InteresesJobConfig {
                 .delegate(delegado)
                 .build();
 
-        // Wrapper thread-safe para el procesamiento paralelo (3 hilos)
         SynchronizedItemStreamReader<Cuenta> reader = new SynchronizedItemStreamReader<>();
         reader.setDelegate(multiReader);
         return reader;

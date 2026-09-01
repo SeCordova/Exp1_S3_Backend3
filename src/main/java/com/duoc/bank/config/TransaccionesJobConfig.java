@@ -38,20 +38,12 @@ import com.duoc.bank.model.Transaccion;
 import com.duoc.bank.processor.TransaccionProcessor;
 import com.duoc.bank.tasklet.ResumenTransaccionesTasklet;
 
-/**
- * Job 1: Reporte de Transacciones Diarias.
- * Lee transacciones.csv de las 3 semanas, valida/normaliza con el processor,
- * persiste en la tabla transacciones y genera el resumen diario.
- * Step chunk de 5 registros con 3 hilos, tolerancia a fallos y decider.
- */
 @Configuration
 public class TransaccionesJobConfig {
 
     private static final String NOMBRE_JOB = "transaccionesDiariasJob";
 
-    // ---- Reader: CSV legacy de las 3 semanas ----
-    // Se envuelve en SynchronizedItemStreamReader para que sea seguro
-    // usarlo con el procesamiento paralelo (3 hilos).
+
     @Bean
     @StepScope
     public SynchronizedItemStreamReader<Transaccion> transaccionReader(
@@ -83,7 +75,7 @@ public class TransaccionesJobConfig {
         return new TransaccionProcessor();
     }
 
-    // ---- Writer: tabla transacciones en la BD ----
+
     @Bean
     public JdbcBatchItemWriter<Transaccion> transaccionWriter(DataSource dataSource) {
         return new JdbcBatchItemWriterBuilder<Transaccion>()
@@ -100,7 +92,7 @@ public class TransaccionesJobConfig {
         return new ErrorSkipListener<>(outputDir, NOMBRE_JOB);
     }
 
-    // ---- Step principal: chunk de 5, 3 hilos, tolerante a fallos ----
+
     @Bean
     public Step transaccionesStep(JobRepository jobRepository,
                                   PlatformTransactionManager transactionManager,
@@ -125,7 +117,7 @@ public class TransaccionesJobConfig {
                 .build();
     }
 
-    // ---- Step de reporte: resumen diario ----
+
     @Bean
     public Step resumenTransaccionesStep(JobRepository jobRepository,
                                          PlatformTransactionManager transactionManager,
@@ -137,7 +129,7 @@ public class TransaccionesJobConfig {
                 .build();
     }
 
-    // ---- Job con decider: RETRY re-ejecuta el step, el resto va al resumen ----
+
     @Bean
     public Job transaccionesDiariasJob(JobRepository jobRepository,
                                        Step transaccionesStep,

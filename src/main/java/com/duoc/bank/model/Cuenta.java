@@ -1,9 +1,6 @@
 package com.duoc.bank.model;
 
-/**
- * Cuenta bancaria leida desde intereses.csv.
- * saldoFinal se calcula en el processor aplicando el interes mensual.
- */
+
 public class Cuenta {
 
     private Long cuentaId;

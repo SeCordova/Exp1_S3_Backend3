@@ -7,11 +7,7 @@ import org.springframework.batch.core.JobExecutionListener;
 import org.springframework.batch.core.StepExecution;
 import org.springframework.stereotype.Component;
 
-/**
- * Listener del ciclo de vida del Job: registra inicio, termino y un resumen
- * con metricas de cada step (leidos, escritos, omitidos) para evaluar el
- * rendimiento y la calidad de la migracion.
- */
+
 @Component
 public class JobCompletionListener implements JobExecutionListener {
 

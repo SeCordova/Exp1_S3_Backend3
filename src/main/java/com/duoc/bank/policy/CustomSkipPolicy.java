@@ -8,12 +8,7 @@ import org.springframework.batch.item.file.FlatFileParseException;
 
 import com.duoc.bank.exception.InvalidDataException;
 
-/**
- * Politica de omision personalizada: los errores de parseo del CSV
- * (FlatFileParseException) y los datos de negocio invalidos
- * (InvalidDataException) se omiten hasta un maximo de MAX_SKIPS,
- * permitiendo que el job continue con el resto de los registros.
- */
+
 public class CustomSkipPolicy implements SkipPolicy {
 
     private static final Logger log = LoggerFactory.getLogger(CustomSkipPolicy.class);
@@ -31,7 +26,6 @@ public class CustomSkipPolicy implements SkipPolicy {
             log.error("CustomSkipPolicy - Limite de omisiones ({}) superado", MAX_SKIPS);
             return false;
         }
-        // Cualquier otra excepcion no se omite: el step falla
         log.error("CustomSkipPolicy - Excepcion NO omitible: {}", throwable.getMessage());
         return false;
     }

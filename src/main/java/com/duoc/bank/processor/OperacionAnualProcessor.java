@@ -10,13 +10,7 @@ import com.duoc.bank.exception.InvalidDataException;
 import com.duoc.bank.model.OperacionAnual;
 import com.duoc.bank.util.FechaUtils;
 
-/**
- * Valida y transforma las operaciones anuales del legacy:
- * - Normaliza la fecha a yyyy-MM-dd.
- * - Normaliza el tipo de operacion (elimina tildes: deposito, retiro, compra, pago).
- * - Rechaza montos vacios o no positivos.
- * - Completa descripciones vacias con "SIN DESCRIPCION" para la auditoria.
- */
+
 public class OperacionAnualProcessor implements ItemProcessor<OperacionAnual, OperacionAnual> {
 
     private static final Logger log = LoggerFactory.getLogger(OperacionAnualProcessor.class);
@@ -48,7 +42,7 @@ public class OperacionAnualProcessor implements ItemProcessor<OperacionAnual, Op
         return operacion;
     }
 
-    /** Minusculas, sin espacios y sin tildes (deposito <- depósito). */
+
     private String normalizarTipo(String tipo) {
         if (tipo == null) {
             return "";

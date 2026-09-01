@@ -14,11 +14,7 @@ import org.springframework.batch.core.step.tasklet.Tasklet;
 import org.springframework.batch.repeat.RepeatStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 
-/**
- * Tasklet que compila los datos anuales por cuenta y genera el informe
- * detallado para auditorias en output/estado_cuenta_anual.csv:
- * por cada cuenta, operaciones totales y montos por tipo de operacion.
- */
+
 public class EstadoCuentaTasklet implements Tasklet {
 
     private static final Logger log = LoggerFactory.getLogger(EstadoCuentaTasklet.class);

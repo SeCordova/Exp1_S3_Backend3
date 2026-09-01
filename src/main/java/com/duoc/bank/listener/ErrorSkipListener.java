@@ -10,11 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.batch.core.SkipListener;
 
-/**
- * SkipListener generico: cada registro omitido en lectura, proceso o
- * escritura se registra en un archivo errores-<job>.csv dentro de la
- * carpeta de salida, ademas de quedar en el log de consola.
- */
+
 public class ErrorSkipListener<T, S> implements SkipListener<T, S> {
 
     private static final Logger log = LoggerFactory.getLogger(ErrorSkipListener.class);

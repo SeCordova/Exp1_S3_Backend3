@@ -7,12 +7,7 @@ import org.springframework.batch.core.StepExecution;
 import org.springframework.batch.core.job.flow.FlowExecutionStatus;
 import org.springframework.batch.core.job.flow.JobExecutionDecider;
 
-/**
- * Decisor de flujo del Job (politica de finalizacion y re-ejecucion):
- * - Si el step fallo y aun no se ha reintentado -> "RETRY" (re-ejecuta el step).
- * - Si el step termino pero con registros omitidos -> "COMPLETED_WITH_SKIPS".
- * - En cualquier otro caso -> "COMPLETED".
- */
+
 public class SkipCountDecider implements JobExecutionDecider {
 
     private static final Logger log = LoggerFactory.getLogger(SkipCountDecider.class);

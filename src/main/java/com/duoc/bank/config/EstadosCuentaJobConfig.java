@@ -38,12 +38,7 @@ import com.duoc.bank.model.OperacionAnual;
 import com.duoc.bank.processor.OperacionAnualProcessor;
 import com.duoc.bank.tasklet.EstadoCuentaTasklet;
 
-/**
- * Job 3: Generacion de Estados de Cuenta Anuales.
- * Lee cuentas_anuales.csv de las 3 semanas, valida/normaliza las operaciones,
- * las persiste en operaciones_anuales y compila el informe anual por cuenta
- * para auditorias. Step chunk de 5 registros con 3 hilos y tolerancia a fallos.
- */
+
 @Configuration
 public class EstadosCuentaJobConfig {
 
@@ -70,7 +65,6 @@ public class EstadosCuentaJobConfig {
                 .delegate(delegado)
                 .build();
 
-        // Wrapper thread-safe para el procesamiento paralelo (3 hilos)
         SynchronizedItemStreamReader<OperacionAnual> reader = new SynchronizedItemStreamReader<>();
         reader.setDelegate(multiReader);
         return reader;
@@ -121,7 +115,6 @@ public class EstadosCuentaJobConfig {
                 .build();
     }
 
-    // ---- Step de reporte: informe anual por cuenta para auditorias ----
     @Bean
     public Step estadoCuentaStep(JobRepository jobRepository,
                                  PlatformTransactionManager transactionManager,

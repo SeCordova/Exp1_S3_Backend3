@@ -6,11 +6,7 @@ import org.springframework.batch.core.ExitStatus;
 import org.springframework.batch.core.StepExecution;
 import org.springframework.batch.core.StepExecutionListener;
 
-/**
- * Listener de Step: registra el inicio y termino de cada step con sus
- * metricas, permitiendo trazar en consola el comportamiento del
- * procesamiento (util junto al monitoreo de hilos del sistema operativo).
- */
+
 public class ErrorFileStepListener implements StepExecutionListener {
 
     private static final Logger log = LoggerFactory.getLogger(ErrorFileStepListener.class);

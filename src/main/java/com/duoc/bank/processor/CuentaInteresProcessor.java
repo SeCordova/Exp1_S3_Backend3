@@ -7,14 +7,7 @@ import org.springframework.batch.item.ItemProcessor;
 import com.duoc.bank.exception.InvalidDataException;
 import com.duoc.bank.model.Cuenta;
 
-/**
- * Valida las cuentas del legacy y aplica el interes mensual:
- * - ahorro:   +2% sobre el saldo (abono al cliente)
- * - prestamo: +5% sobre el saldo (costo de la deuda)
- * - hipoteca: +4% sobre el saldo (costo de la deuda)
- * Rechaza registros con saldo vacio/no positivo, edad fuera de 18-99,
- * nombre desconocido o tipo de cuenta invalido.
- */
+
 public class CuentaInteresProcessor implements ItemProcessor<Cuenta, Cuenta> {
 
     private static final Logger log = LoggerFactory.getLogger(CuentaInteresProcessor.class);

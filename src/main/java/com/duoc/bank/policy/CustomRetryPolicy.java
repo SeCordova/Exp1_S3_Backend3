@@ -9,12 +9,7 @@ import org.springframework.retry.RetryContext;
 import org.springframework.retry.policy.SimpleRetryPolicy;
 import org.springframework.transaction.CannotCreateTransactionException;
 
-/**
- * Politica de reintento personalizada: ante fallos transitorios de base de
- * datos (DataAccessException, CannotCreateTransactionException) reintenta
- * hasta MAX_INTENTOS veces antes de propagar el error. Los errores de datos
- * no se reintentan: los maneja la CustomSkipPolicy.
- */
+
 public class CustomRetryPolicy extends SimpleRetryPolicy {
 
     private static final Logger log = LoggerFactory.getLogger(CustomRetryPolicy.class);

@@ -14,11 +14,6 @@ import org.springframework.batch.core.step.tasklet.Tasklet;
 import org.springframework.batch.repeat.RepeatStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 
-/**
- * Tasklet que genera el resumen diario de transacciones:
- * totales por tipo, monto acumulado y cantidad de anomalias detectadas.
- * El resultado se escribe en output/resumen_transacciones.csv.
- */
 public class ResumenTransaccionesTasklet implements Tasklet {
 
     private static final Logger log = LoggerFactory.getLogger(ResumenTransaccionesTasklet.class);

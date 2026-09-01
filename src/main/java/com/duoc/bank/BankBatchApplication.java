@@ -14,13 +14,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.Bean;
 
-/**
- * Aplicacion principal: lanza secuencialmente los 3 jobs de migracion
- * del sistema legacy del Banco XYZ:
- * 1. Reporte de transacciones diarias.
- * 2. Calculo de intereses mensuales.
- * 3. Generacion de estados de cuenta anuales.
- */
+
 @SpringBootApplication
 public class BankBatchApplication {
 

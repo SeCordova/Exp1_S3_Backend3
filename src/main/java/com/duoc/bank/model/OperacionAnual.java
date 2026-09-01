@@ -1,8 +1,5 @@
 package com.duoc.bank.model;
 
-/**
- * Operacion anual de una cuenta, leida desde cuentas_anuales.csv.
- */
 public class OperacionAnual {
 
     private Long cuentaId;

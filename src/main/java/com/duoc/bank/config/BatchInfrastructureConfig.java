@@ -13,19 +13,10 @@ import com.duoc.bank.listener.ErrorFileStepListener;
 import com.duoc.bank.policy.CustomRetryPolicy;
 import com.duoc.bank.policy.CustomSkipPolicy;
 
-/**
- * Infraestructura compartida de los jobs batch:
- * - ThreadPoolTaskExecutor con 3 hilos para el procesamiento paralelo.
- * - Politicas personalizadas de omision (skip) y reintento (retry).
- * - Listener de step y decider de flujo comunes a los 3 jobs.
- */
+
 @Configuration
 public class BatchInfrastructureConfig {
 
-    /**
-     * TaskExecutor para el escalamiento: 3 hilos de ejecucion paralela
-     * (requisito de la actividad), con cola acotada para no saturar memoria.
-     */
     @Bean
     public ThreadPoolTaskExecutor taskExecutor() {
         ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
